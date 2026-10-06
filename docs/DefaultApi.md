@@ -1645,7 +1645,7 @@ end
 
 api_instance = BuildClient::DefaultApi.new
 app_id_or_name = 'app_id_or_name_example' # String | app id or name
-dyno_run_request = BuildClient::DynoRunRequest.new({command: 'command_example'}) # DynoRunRequest | 
+dyno_run_request = BuildClient::DynoRunRequest.new # DynoRunRequest | 
 
 begin
   # run one-off command

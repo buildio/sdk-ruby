@@ -217,6 +217,7 @@ Class | Method | HTTP request | Description
  - [BuildClient::DynoExecResponse](docs/DynoExecResponse.md)
  - [BuildClient::DynoRunRequest](docs/DynoRunRequest.md)
  - [BuildClient::DynoRunResponse](docs/DynoRunResponse.md)
+ - [BuildClient::DynoRunTicketResponse](docs/DynoRunTicketResponse.md)
  - [BuildClient::ErrorResponse](docs/ErrorResponse.md)
  - [BuildClient::ExecOutput](docs/ExecOutput.md)
  - [BuildClient::FormationBatchUpdateRequest](docs/FormationBatchUpdateRequest.md)

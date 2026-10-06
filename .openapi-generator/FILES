@@ -62,6 +62,7 @@ docs/DynoExecRequest.md
 docs/DynoExecResponse.md
 docs/DynoRunRequest.md
 docs/DynoRunResponse.md
+docs/DynoRunTicketResponse.md
 docs/ErrorResponse.md
 docs/ExecOutput.md
 docs/FormationApi.md
@@ -162,6 +163,7 @@ lib/build_client/models/dyno_exec_request.rb
 lib/build_client/models/dyno_exec_response.rb
 lib/build_client/models/dyno_run_request.rb
 lib/build_client/models/dyno_run_response.rb
+lib/build_client/models/dyno_run_ticket_response.rb
 lib/build_client/models/error_response.rb
 lib/build_client/models/exec_output.rb
 lib/build_client/models/formation_batch_update_request.rb
@@ -197,6 +199,5 @@ lib/build_client/models/update_buildpacks_request_updates_inner.rb
 lib/build_client/models/update_domain_request.rb
 lib/build_client/models/validation_errors.rb
 lib/build_client/version.rb
-spec/models/transfer_addon_billing_request_billing_entity_spec.rb
-spec/models/transfer_addon_billing_request_spec.rb
+spec/models/dyno_run_ticket_response_spec.rb
 spec/spec_helper.rb

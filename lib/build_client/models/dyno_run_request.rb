@@ -15,17 +15,20 @@ require 'time'
 
 module BuildClient
   class DynoRunRequest
-    # Shell command to run
+    # Shell command to run (required unless attach is true)
     attr_accessor :command
 
     # Process type (default: worker)
     attr_accessor :type
 
-    # Dyno size (default: from formation)
+    # Dyno size (default: from formation; with attach, like a Heroku one-off dyno)
     attr_accessor :size
 
     # Timeout in seconds (30–1800, default: 300)
     attr_accessor :timeout
+
+    # Run no Job; return a short-lived ticket to use as the SSH password (bld run)
+    attr_accessor :attach
 
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
@@ -33,7 +36,8 @@ module BuildClient
         :'command' => :'command',
         :'type' => :'type',
         :'size' => :'size',
-        :'timeout' => :'timeout'
+        :'timeout' => :'timeout',
+        :'attach' => :'attach'
       }
     end
 
@@ -53,7 +57,8 @@ module BuildClient
         :'command' => :'String',
         :'type' => :'String',
         :'size' => :'String',
-        :'timeout' => :'Integer'
+        :'timeout' => :'Integer',
+        :'attach' => :'Boolean'
       }
     end
 
@@ -81,8 +86,6 @@ module BuildClient
 
       if attributes.key?(:'command')
         self.command = attributes[:'command']
-      else
-        self.command = nil
       end
 
       if attributes.key?(:'type')
@@ -96,6 +99,10 @@ module BuildClient
       if attributes.key?(:'timeout')
         self.timeout = attributes[:'timeout']
       end
+
+      if attributes.key?(:'attach')
+        self.attach = attributes[:'attach']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -103,10 +110,6 @@ module BuildClient
     def list_invalid_properties
       warn '[DEPRECATED] the `list_invalid_properties` method is obsolete'
       invalid_properties = Array.new
-      if @command.nil?
-        invalid_properties.push('invalid value for "command", command cannot be nil.')
-      end
-
       invalid_properties
     end
 
@@ -114,18 +117,7 @@ module BuildClient
     # @return true if the model is valid
     def valid?
       warn '[DEPRECATED] the `valid?` method is obsolete'
-      return false if @command.nil?
       true
-    end
-
-    # Custom attribute writer method with validation
-    # @param [Object] command Value to be assigned
-    def command=(command)
-      if command.nil?
-        fail ArgumentError, 'command cannot be nil'
-      end
-
-      @command = command
     end
 
     # Checks equality by comparing each attribute.
@@ -136,7 +128,8 @@ module BuildClient
           command == o.command &&
           type == o.type &&
           size == o.size &&
-          timeout == o.timeout
+          timeout == o.timeout &&
+          attach == o.attach
     end
 
     # @see the `==` method
@@ -148,7 +141,7 @@ module BuildClient
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [command, type, size, timeout].hash
+      [command, type, size, timeout, attach].hash
     end
 
     # Builds the object from hash
