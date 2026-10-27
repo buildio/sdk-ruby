@@ -15,7 +15,7 @@
 require 'build_client'
 
 instance = BuildClient::CreateAddonRequest.new(
-  plan: schematgo:free,
+  plan: schema-to-go:basic,
   human_name: null,
   description: null,
   config: {&quot;region&quot;:&quot;us-east-1&quot;,&quot;company-name&quot;:&quot;my-app&quot;}

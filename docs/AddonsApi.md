@@ -38,7 +38,7 @@ end
 api_instance = BuildClient::AddonsApi.new
 app_id_or_name = 'app_id_or_name_example' # String | App ID or name
 opts = {
-  create_addon_request: BuildClient::CreateAddonRequest.new({plan: 'schematgo:free'}) # CreateAddonRequest | 
+  create_addon_request: BuildClient::CreateAddonRequest.new({plan: 'schema-to-go:basic'}) # CreateAddonRequest | 
 }
 
 begin
