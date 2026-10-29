@@ -1,7 +1,7 @@
 =begin
 #Build.io API V1
 
-### Authentication  All endpoints accept an OAuth Bearer token in the `Authorization` header.  Tokens come in three kinds, distinguished by their resource owner:  - **User tokens** (default) — full access to the user's apps, teams, pipelines, and namespaces. - **App-scoped tokens** (prefix `bldp_`) — bound to a single app. Can only access endpoints   that operate on that one app (e.g. `GET /api/v1/apps/:id`, builds, dynos, config vars).   Endpoints that operate on user-level collections (`/api/v1/apps`, `/api/v1/teams`,   `/api/v1/pipelines`, `/api/v1/namespaces`, `/api/v1/addon-attachments`, `/api/v1/addons`)   return **403 Forbidden** for these tokens. - **Addon partner tokens** (`addon:config` scope) — issued to addon vendors for partner   endpoints only.  The `/api/v1/me` response shape varies by token kind: user tokens return `{ email }`; app-scoped tokens return `{ app, email }` where `email` belongs to the user that minted the token.
+### Authentication  All endpoints accept an OAuth Bearer token in the `Authorization` header.  Tokens come in four kinds, distinguished by their resource owner:  - **User tokens** (default) — full access to the user's apps, teams, pipelines, and namespaces. - **App-scoped tokens** (prefix `bldp_`) — bound to a single app. Can only access endpoints   that operate on that one app (e.g. `GET /api/v1/apps/:id`, builds, dynos, config vars).   Endpoints that operate on user-level collections (`/api/v1/apps`, `/api/v1/teams`,   `/api/v1/pipelines`, `/api/v1/namespaces`, `/api/v1/addon-attachments`, `/api/v1/addons`)   return **403 Forbidden** for these tokens. - **Team-scoped tokens** (prefix `bldp_`) — bound to a single team. Can access that team's   apps, pipelines, and namespaces and all per-app endpoints for those apps; cannot create   apps or transfer addon billing. `/api/v1/me` returns `{ team, email }` for these tokens. - **Addon partner tokens** (`addon:config` scope) — issued to addon vendors for partner   endpoints only.  The `/api/v1/me` response shape varies by token kind: user tokens return `{ email }`; app-scoped tokens return `{ app, email }`; team-scoped tokens return `{ team, email }` where `email` belongs to the user that minted the token.
 
 The version of the OpenAPI document: v1
 
@@ -75,6 +75,7 @@ require 'build_client/models/get_pipeline_diff200_response_diffs_inner'
 require 'build_client/models/get_pipeline_diff200_response_diffs_inner_commits_inner'
 require 'build_client/models/get_pipeline_diff200_response_source'
 require 'build_client/models/me_app'
+require 'build_client/models/me_team'
 require 'build_client/models/namespace'
 require 'build_client/models/namespace_actor'
 require 'build_client/models/namespace_team'

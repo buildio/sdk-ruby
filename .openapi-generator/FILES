@@ -73,6 +73,7 @@ docs/GetPipelineDiff200ResponseDiffsInner.md
 docs/GetPipelineDiff200ResponseDiffsInnerCommitsInner.md
 docs/GetPipelineDiff200ResponseSource.md
 docs/MeApp.md
+docs/MeTeam.md
 docs/Namespace.md
 docs/NamespaceActor.md
 docs/NamespaceTeam.md
@@ -173,6 +174,7 @@ lib/build_client/models/get_pipeline_diff200_response_diffs_inner.rb
 lib/build_client/models/get_pipeline_diff200_response_diffs_inner_commits_inner.rb
 lib/build_client/models/get_pipeline_diff200_response_source.rb
 lib/build_client/models/me_app.rb
+lib/build_client/models/me_team.rb
 lib/build_client/models/namespace.rb
 lib/build_client/models/namespace_actor.rb
 lib/build_client/models/namespace_team.rb
@@ -199,4 +201,5 @@ lib/build_client/models/update_buildpacks_request_updates_inner.rb
 lib/build_client/models/update_domain_request.rb
 lib/build_client/models/validation_errors.rb
 lib/build_client/version.rb
+spec/models/me_team_spec.rb
 spec/spec_helper.rb

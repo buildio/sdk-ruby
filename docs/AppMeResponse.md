@@ -6,6 +6,7 @@
 | ---- | ---- | ----------- | ----- |
 | **email** | **String** | Email of the user who minted the token |  |
 | **app** | [**MeApp**](MeApp.md) |  | [optional] |
+| **team** | [**MeTeam**](MeTeam.md) |  | [optional] |
 
 ## Example
 
@@ -14,7 +15,8 @@ require 'build_client'
 
 instance = BuildClient::AppMeResponse.new(
   email: null,
-  app: null
+  app: null,
+  team: null
 )
 ```
 
