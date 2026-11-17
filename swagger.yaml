@@ -1508,7 +1508,7 @@ paths:
           - region
       responses:
         '200':
-          description: properly authenticated request
+          description: mixed data and MCP scopes may mint
           content:
             application/json:
               examples:
@@ -1550,6 +1550,8 @@ paths:
                 - status
         '401':
           description: no authentication
+        '403':
+          description: pure MCP token
   "/api/v1/pipelines/{pipeline_id_or_name}":
     parameters:
     - name: pipeline_id_or_name
