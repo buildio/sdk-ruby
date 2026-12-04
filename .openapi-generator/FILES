@@ -7,6 +7,7 @@ Gemfile
 README.md
 Rakefile
 build_client.gemspec
+docs/AddPipelineAppRequest.md
 docs/Addon.md
 docs/AddonApp.md
 docs/AddonAttachment.md
@@ -28,6 +29,7 @@ docs/AppFormationValue.md
 docs/AppMeResponse.md
 docs/AppPipeline.md
 docs/AppTeam.md
+docs/AppsApi.md
 docs/AttachmentAddon.md
 docs/Build.md
 docs/BuildBuildpacksInner.md
@@ -41,6 +43,7 @@ docs/Collaborator.md
 docs/CollaboratorApp.md
 docs/CollaboratorUser.md
 docs/CollaboratorsApi.md
+docs/ConnectAppGithubRequest.md
 docs/CreateAddonAttachmentRequest.md
 docs/CreateAddonRequest.md
 docs/CreateAppRequest.md
@@ -50,6 +53,7 @@ docs/CreateNamespaceRequest.md
 docs/CreatePipelinePromotionRequest.md
 docs/CreatePipelinePromotionRequestSource.md
 docs/CreatePipelinePromotionRequestTargetsInner.md
+docs/CreatePipelineRequest.md
 docs/DefaultApi.md
 docs/Deployment.md
 docs/DeploymentBuild.md
@@ -63,6 +67,7 @@ docs/DynoExecResponse.md
 docs/DynoRunRequest.md
 docs/DynoRunResponse.md
 docs/DynoRunTicketResponse.md
+docs/EnableAppGithubAutoDeployRequest.md
 docs/ErrorResponse.md
 docs/ExecOutput.md
 docs/FormationApi.md
@@ -106,6 +111,7 @@ lib/build_client.rb
 lib/build_client/api/addon_attachments_api.rb
 lib/build_client/api/addon_services_api.rb
 lib/build_client/api/addons_api.rb
+lib/build_client/api/apps_api.rb
 lib/build_client/api/buildpacks_api.rb
 lib/build_client/api/collaborators_api.rb
 lib/build_client/api/default_api.rb
@@ -116,6 +122,7 @@ lib/build_client/api/pipelines_api.rb
 lib/build_client/api_client.rb
 lib/build_client/api_error.rb
 lib/build_client/configuration.rb
+lib/build_client/models/add_pipeline_app_request.rb
 lib/build_client/models/addon.rb
 lib/build_client/models/addon_app.rb
 lib/build_client/models/addon_attachment.rb
@@ -145,6 +152,7 @@ lib/build_client/models/buildpack_installation_buildpack.rb
 lib/build_client/models/collaborator.rb
 lib/build_client/models/collaborator_app.rb
 lib/build_client/models/collaborator_user.rb
+lib/build_client/models/connect_app_github_request.rb
 lib/build_client/models/create_addon_attachment_request.rb
 lib/build_client/models/create_addon_request.rb
 lib/build_client/models/create_app_request.rb
@@ -154,6 +162,7 @@ lib/build_client/models/create_namespace_request.rb
 lib/build_client/models/create_pipeline_promotion_request.rb
 lib/build_client/models/create_pipeline_promotion_request_source.rb
 lib/build_client/models/create_pipeline_promotion_request_targets_inner.rb
+lib/build_client/models/create_pipeline_request.rb
 lib/build_client/models/deployment.rb
 lib/build_client/models/deployment_build.rb
 lib/build_client/models/domain.rb
@@ -165,6 +174,7 @@ lib/build_client/models/dyno_exec_response.rb
 lib/build_client/models/dyno_run_request.rb
 lib/build_client/models/dyno_run_response.rb
 lib/build_client/models/dyno_run_ticket_response.rb
+lib/build_client/models/enable_app_github_auto_deploy_request.rb
 lib/build_client/models/error_response.rb
 lib/build_client/models/exec_output.rb
 lib/build_client/models/formation_batch_update_request.rb
@@ -201,4 +211,9 @@ lib/build_client/models/update_buildpacks_request_updates_inner.rb
 lib/build_client/models/update_domain_request.rb
 lib/build_client/models/validation_errors.rb
 lib/build_client/version.rb
+spec/api/apps_api_spec.rb
+spec/models/add_pipeline_app_request_spec.rb
+spec/models/connect_app_github_request_spec.rb
+spec/models/create_pipeline_request_spec.rb
+spec/models/enable_app_github_auto_deploy_request_spec.rb
 spec/spec_helper.rb

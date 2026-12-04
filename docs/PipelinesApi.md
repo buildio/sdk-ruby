@@ -4,10 +4,152 @@ All URIs are relative to *http://localhost*
 
 | Method | HTTP request | Description |
 | ------ | ------------ | ----------- |
+| [**add_pipeline_app**](PipelinesApi.md#add_pipeline_app) | **POST** /api/v1/pipelines/{pipeline_id_or_name}/apps | add an app to a pipeline |
+| [**create_pipeline**](PipelinesApi.md#create_pipeline) | **POST** /api/v1/pipelines | create pipeline |
 | [**get_pipeline**](PipelinesApi.md#get_pipeline) | **GET** /api/v1/pipelines/{pipeline_id_or_name} | get a specific pipeline |
 | [**get_pipeline_diff**](PipelinesApi.md#get_pipeline_diff) | **GET** /api/v1/pipelines/{pipeline_id_or_name}/diff | compare source app commits to downstream apps |
 | [**list_pipeline_apps**](PipelinesApi.md#list_pipeline_apps) | **GET** /api/v1/pipelines/{pipeline_id_or_name}/apps | list apps in a pipeline |
 | [**list_pipelines**](PipelinesApi.md#list_pipelines) | **GET** /api/v1/pipelines | list pipelines |
+
+
+## add_pipeline_app
+
+> <App> add_pipeline_app(pipeline_id_or_name, add_pipeline_app_request)
+
+add an app to a pipeline
+
+Puts an existing app of the same team in the pipeline at the given stage.
+
+### Examples
+
+```ruby
+require 'time'
+require 'build_client'
+# setup authorization
+BuildClient.configure do |config|
+  # Configure Bearer authorization: bearer
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = BuildClient::PipelinesApi.new
+pipeline_id_or_name = 'pipeline_id_or_name_example' # String | Pipeline ID or Name
+add_pipeline_app_request = BuildClient::AddPipelineAppRequest.new({app: 'app_example', stage: 'ai'}) # AddPipelineAppRequest | 
+
+begin
+  # add an app to a pipeline
+  result = api_instance.add_pipeline_app(pipeline_id_or_name, add_pipeline_app_request)
+  p result
+rescue BuildClient::ApiError => e
+  puts "Error when calling PipelinesApi->add_pipeline_app: #{e}"
+end
+```
+
+#### Using the add_pipeline_app_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<App>, Integer, Hash)> add_pipeline_app_with_http_info(pipeline_id_or_name, add_pipeline_app_request)
+
+```ruby
+begin
+  # add an app to a pipeline
+  data, status_code, headers = api_instance.add_pipeline_app_with_http_info(pipeline_id_or_name, add_pipeline_app_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <App>
+rescue BuildClient::ApiError => e
+  puts "Error when calling PipelinesApi->add_pipeline_app_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **pipeline_id_or_name** | **String** | Pipeline ID or Name |  |
+| **add_pipeline_app_request** | [**AddPipelineAppRequest**](AddPipelineAppRequest.md) |  |  |
+
+### Return type
+
+[**App**](App.md)
+
+### Authorization
+
+[bearer](../README.md#bearer)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## create_pipeline
+
+> <Pipeline> create_pipeline(create_pipeline_request)
+
+create pipeline
+
+Creates a pipeline in the given team.
+
+### Examples
+
+```ruby
+require 'time'
+require 'build_client'
+# setup authorization
+BuildClient.configure do |config|
+  # Configure Bearer authorization: bearer
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = BuildClient::PipelinesApi.new
+create_pipeline_request = BuildClient::CreatePipelineRequest.new({name: 'name_example', team: 'team_example'}) # CreatePipelineRequest | 
+
+begin
+  # create pipeline
+  result = api_instance.create_pipeline(create_pipeline_request)
+  p result
+rescue BuildClient::ApiError => e
+  puts "Error when calling PipelinesApi->create_pipeline: #{e}"
+end
+```
+
+#### Using the create_pipeline_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<Pipeline>, Integer, Hash)> create_pipeline_with_http_info(create_pipeline_request)
+
+```ruby
+begin
+  # create pipeline
+  data, status_code, headers = api_instance.create_pipeline_with_http_info(create_pipeline_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <Pipeline>
+rescue BuildClient::ApiError => e
+  puts "Error when calling PipelinesApi->create_pipeline_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **create_pipeline_request** | [**CreatePipelineRequest**](CreatePipelineRequest.md) |  |  |
+
+### Return type
+
+[**Pipeline**](Pipeline.md)
+
+### Authorization
+
+[bearer](../README.md#bearer)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
 
 
 ## get_pipeline

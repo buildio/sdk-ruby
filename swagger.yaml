@@ -499,6 +499,76 @@ paths:
           description: App not found
         '401':
           description: Unauthorized
+  "/api/v1/apps/{app_id}/github":
+    put:
+      summary: connect an app to a GitHub repository
+      tags:
+      - Apps
+      security:
+      - bearer: []
+      description: Connects the app to a repository using the token owner's linked
+        GitHub account.
+      operationId: connect_app_github
+      parameters:
+      - name: app_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: connected
+        '400':
+          description: repository not given
+        '422':
+          description: GitHub account not linked
+        '404':
+          description: app of another team
+      requestBody:
+        content:
+          application/json:
+            schema:
+              title: ConnectAppGithubRequest
+              type: object
+              required:
+              - repo
+              properties:
+                repo:
+                  type: string
+                  example: owner/name
+        required: true
+  "/api/v1/apps/{app_id}/github/auto-deploy":
+    put:
+      summary: enable automatic deploy from GitHub
+      tags:
+      - Apps
+      security:
+      - bearer: []
+      description: 'Creates the webhook and deploys on every push to the branch (default:
+        the repo default branch).'
+      operationId: enable_app_github_auto_deploy
+      parameters:
+      - name: app_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: enabled on the default branch
+        '422':
+          description: repo not connected
+        '404':
+          description: app of another team
+      requestBody:
+        content:
+          application/json:
+            schema:
+              title: EnableAppGithubAutoDeployRequest
+              type: object
+              properties:
+                branch:
+                  type: string
   "/api/v1/apps":
     get:
       summary: list apps
@@ -1690,6 +1760,42 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/error_response"
+    post:
+      summary: create pipeline
+      tags:
+      - Pipelines
+      security:
+      - bearer: []
+      description: Creates a pipeline in the given team.
+      operationId: create_pipeline
+      parameters: []
+      responses:
+        '201':
+          description: created
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/pipeline"
+        '422':
+          description: invalid name
+        '400':
+          description: no team given
+      requestBody:
+        content:
+          application/json:
+            schema:
+              title: CreatePipelineRequest
+              type: object
+              required:
+              - name
+              - team
+              properties:
+                name:
+                  type: string
+                team:
+                  type: string
+                  description: Team ID or name
+        required: true
   "/api/v1/pipelines/{pipeline_id_or_name}/apps":
     parameters:
     - name: pipeline_id_or_name
@@ -1721,6 +1827,52 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/error_response"
+    post:
+      summary: add an app to a pipeline
+      tags:
+      - Pipelines
+      security:
+      - bearer: []
+      description: Puts an existing app of the same team in the pipeline at the given
+        stage.
+      operationId: add_pipeline_app
+      parameters: []
+      responses:
+        '201':
+          description: created
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/app"
+        '400':
+          description: app not given
+        '404':
+          description: pipeline not found
+        '422':
+          description: app and pipeline on different teams
+      requestBody:
+        content:
+          application/json:
+            schema:
+              title: AddPipelineAppRequest
+              type: object
+              required:
+              - app
+              - stage
+              properties:
+                app:
+                  type: string
+                  description: App ID or name
+                stage:
+                  type: string
+                  enum:
+                  - ai
+                  - test
+                  - review
+                  - development
+                  - staging
+                  - production
+        required: true
   "/api/v1/pipelines/{pipeline_id_or_name}/diff":
     parameters:
     - name: pipeline_id_or_name

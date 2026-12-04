@@ -124,6 +124,8 @@ Class | Method | HTTP request | Description
 *BuildClient::AddonsApi* | [**list_app_addons**](docs/AddonsApi.md#list_app_addons) | **GET** /api/v1/apps/{app_id_or_name}/addons | list addons
 *BuildClient::AddonsApi* | [**list_team_addons**](docs/AddonsApi.md#list_team_addons) | **GET** /api/v1/teams/{team_id}/addons | list team addons
 *BuildClient::AddonsApi* | [**transfer_addon_billing**](docs/AddonsApi.md#transfer_addon_billing) | **PATCH** /api/v1/addons/{id} | transfer addon billing
+*BuildClient::AppsApi* | [**connect_app_github**](docs/AppsApi.md#connect_app_github) | **PUT** /api/v1/apps/{app_id}/github | connect an app to a GitHub repository
+*BuildClient::AppsApi* | [**enable_app_github_auto_deploy**](docs/AppsApi.md#enable_app_github_auto_deploy) | **PUT** /api/v1/apps/{app_id}/github/auto-deploy | enable automatic deploy from GitHub
 *BuildClient::BuildpacksApi* | [**list_buildpacks**](docs/BuildpacksApi.md#list_buildpacks) | **GET** /api/v1/apps/{app_id_or_name}/buildpacks | list buildpacks
 *BuildClient::BuildpacksApi* | [**update_buildpacks**](docs/BuildpacksApi.md#update_buildpacks) | **PUT** /api/v1/apps/{app_id_or_name}/buildpacks | update buildpacks
 *BuildClient::CollaboratorsApi* | [**api_v1_apps_app_id_collaborators_get**](docs/CollaboratorsApi.md#api_v1_apps_app_id_collaborators_get) | **GET** /api/v1/apps/{app_id}/collaborators | List collaborators for an app
@@ -164,6 +166,8 @@ Class | Method | HTTP request | Description
 *BuildClient::PipelinePromotionsApi* | [**create_pipeline_promotion**](docs/PipelinePromotionsApi.md#create_pipeline_promotion) | **POST** /api/v1/pipelines/{pipeline_id}/promotions | create a pipeline promotion
 *BuildClient::PipelinePromotionsApi* | [**get_pipeline_promotion**](docs/PipelinePromotionsApi.md#get_pipeline_promotion) | **GET** /api/v1/pipelines/{pipeline_id}/promotions/{id} | get promotion status
 *BuildClient::PipelinePromotionsApi* | [**get_pipeline_promotion_targets**](docs/PipelinePromotionsApi.md#get_pipeline_promotion_targets) | **GET** /api/v1/pipelines/{pipeline_id}/promotions/{id}/promotion-targets | list promotion targets
+*BuildClient::PipelinesApi* | [**add_pipeline_app**](docs/PipelinesApi.md#add_pipeline_app) | **POST** /api/v1/pipelines/{pipeline_id_or_name}/apps | add an app to a pipeline
+*BuildClient::PipelinesApi* | [**create_pipeline**](docs/PipelinesApi.md#create_pipeline) | **POST** /api/v1/pipelines | create pipeline
 *BuildClient::PipelinesApi* | [**get_pipeline**](docs/PipelinesApi.md#get_pipeline) | **GET** /api/v1/pipelines/{pipeline_id_or_name} | get a specific pipeline
 *BuildClient::PipelinesApi* | [**get_pipeline_diff**](docs/PipelinesApi.md#get_pipeline_diff) | **GET** /api/v1/pipelines/{pipeline_id_or_name}/diff | compare source app commits to downstream apps
 *BuildClient::PipelinesApi* | [**list_pipeline_apps**](docs/PipelinesApi.md#list_pipeline_apps) | **GET** /api/v1/pipelines/{pipeline_id_or_name}/apps | list apps in a pipeline
@@ -172,6 +176,7 @@ Class | Method | HTTP request | Description
 
 ## Documentation for Models
 
+ - [BuildClient::AddPipelineAppRequest](docs/AddPipelineAppRequest.md)
  - [BuildClient::Addon](docs/Addon.md)
  - [BuildClient::AddonApp](docs/AddonApp.md)
  - [BuildClient::AddonAttachment](docs/AddonAttachment.md)
@@ -201,6 +206,7 @@ Class | Method | HTTP request | Description
  - [BuildClient::Collaborator](docs/Collaborator.md)
  - [BuildClient::CollaboratorApp](docs/CollaboratorApp.md)
  - [BuildClient::CollaboratorUser](docs/CollaboratorUser.md)
+ - [BuildClient::ConnectAppGithubRequest](docs/ConnectAppGithubRequest.md)
  - [BuildClient::CreateAddonAttachmentRequest](docs/CreateAddonAttachmentRequest.md)
  - [BuildClient::CreateAddonRequest](docs/CreateAddonRequest.md)
  - [BuildClient::CreateAppRequest](docs/CreateAppRequest.md)
@@ -210,6 +216,7 @@ Class | Method | HTTP request | Description
  - [BuildClient::CreatePipelinePromotionRequest](docs/CreatePipelinePromotionRequest.md)
  - [BuildClient::CreatePipelinePromotionRequestSource](docs/CreatePipelinePromotionRequestSource.md)
  - [BuildClient::CreatePipelinePromotionRequestTargetsInner](docs/CreatePipelinePromotionRequestTargetsInner.md)
+ - [BuildClient::CreatePipelineRequest](docs/CreatePipelineRequest.md)
  - [BuildClient::Deployment](docs/Deployment.md)
  - [BuildClient::DeploymentBuild](docs/DeploymentBuild.md)
  - [BuildClient::Domain](docs/Domain.md)
@@ -221,6 +228,7 @@ Class | Method | HTTP request | Description
  - [BuildClient::DynoRunRequest](docs/DynoRunRequest.md)
  - [BuildClient::DynoRunResponse](docs/DynoRunResponse.md)
  - [BuildClient::DynoRunTicketResponse](docs/DynoRunTicketResponse.md)
+ - [BuildClient::EnableAppGithubAutoDeployRequest](docs/EnableAppGithubAutoDeployRequest.md)
  - [BuildClient::ErrorResponse](docs/ErrorResponse.md)
  - [BuildClient::ExecOutput](docs/ExecOutput.md)
  - [BuildClient::FormationBatchUpdateRequest](docs/FormationBatchUpdateRequest.md)
