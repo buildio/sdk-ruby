@@ -101,6 +101,7 @@ docs/PromotionTargetPromotion.md
 docs/Team.md
 docs/TransferAddonBillingRequest.md
 docs/TransferAddonBillingRequestBillingEntity.md
+docs/UpdateAddonRequest.md
 docs/UpdateAppRequest.md
 docs/UpdateBuildpacksRequest.md
 docs/UpdateBuildpacksRequestUpdatesInner.md
@@ -205,15 +206,12 @@ lib/build_client/models/promotion_target_promotion.rb
 lib/build_client/models/team.rb
 lib/build_client/models/transfer_addon_billing_request.rb
 lib/build_client/models/transfer_addon_billing_request_billing_entity.rb
+lib/build_client/models/update_addon_request.rb
 lib/build_client/models/update_app_request.rb
 lib/build_client/models/update_buildpacks_request.rb
 lib/build_client/models/update_buildpacks_request_updates_inner.rb
 lib/build_client/models/update_domain_request.rb
 lib/build_client/models/validation_errors.rb
 lib/build_client/version.rb
-spec/api/apps_api_spec.rb
-spec/models/add_pipeline_app_request_spec.rb
-spec/models/connect_app_github_request_spec.rb
-spec/models/create_pipeline_request_spec.rb
-spec/models/enable_app_github_auto_deploy_request_spec.rb
+spec/models/update_addon_request_spec.rb
 spec/spec_helper.rb

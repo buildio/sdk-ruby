@@ -124,6 +124,7 @@ Class | Method | HTTP request | Description
 *BuildClient::AddonsApi* | [**list_app_addons**](docs/AddonsApi.md#list_app_addons) | **GET** /api/v1/apps/{app_id_or_name}/addons | list addons
 *BuildClient::AddonsApi* | [**list_team_addons**](docs/AddonsApi.md#list_team_addons) | **GET** /api/v1/teams/{team_id}/addons | list team addons
 *BuildClient::AddonsApi* | [**transfer_addon_billing**](docs/AddonsApi.md#transfer_addon_billing) | **PATCH** /api/v1/addons/{id} | transfer addon billing
+*BuildClient::AddonsApi* | [**update_addon**](docs/AddonsApi.md#update_addon) | **PATCH** /api/v1/apps/{app_id_or_name}/addons/{addon_id_or_name} | change addon plan
 *BuildClient::AppsApi* | [**connect_app_github**](docs/AppsApi.md#connect_app_github) | **PUT** /api/v1/apps/{app_id}/github | connect an app to a GitHub repository
 *BuildClient::AppsApi* | [**enable_app_github_auto_deploy**](docs/AppsApi.md#enable_app_github_auto_deploy) | **PUT** /api/v1/apps/{app_id}/github/auto-deploy | enable automatic deploy from GitHub
 *BuildClient::BuildpacksApi* | [**list_buildpacks**](docs/BuildpacksApi.md#list_buildpacks) | **GET** /api/v1/apps/{app_id_or_name}/buildpacks | list buildpacks
@@ -259,6 +260,7 @@ Class | Method | HTTP request | Description
  - [BuildClient::Team](docs/Team.md)
  - [BuildClient::TransferAddonBillingRequest](docs/TransferAddonBillingRequest.md)
  - [BuildClient::TransferAddonBillingRequestBillingEntity](docs/TransferAddonBillingRequestBillingEntity.md)
+ - [BuildClient::UpdateAddonRequest](docs/UpdateAddonRequest.md)
  - [BuildClient::UpdateAppRequest](docs/UpdateAppRequest.md)
  - [BuildClient::UpdateBuildpacksRequest](docs/UpdateBuildpacksRequest.md)
  - [BuildClient::UpdateBuildpacksRequestUpdatesInner](docs/UpdateBuildpacksRequestUpdatesInner.md)

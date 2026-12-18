@@ -489,5 +489,85 @@ module BuildClient
       end
       return data, status_code, headers
     end
+
+    # change addon plan
+    # Change the plan of a provisioned addon in place. The addon ID, attachments and config vars stay; it is never deprovisioned.
+    # @param app_id_or_name [String] App ID or name
+    # @param addon_id_or_name [String] Addon ID or name
+    # @param update_addon_request [UpdateAddonRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [Addon]
+    def update_addon(app_id_or_name, addon_id_or_name, update_addon_request, opts = {})
+      data, _status_code, _headers = update_addon_with_http_info(app_id_or_name, addon_id_or_name, update_addon_request, opts)
+      data
+    end
+
+    # change addon plan
+    # Change the plan of a provisioned addon in place. The addon ID, attachments and config vars stay; it is never deprovisioned.
+    # @param app_id_or_name [String] App ID or name
+    # @param addon_id_or_name [String] Addon ID or name
+    # @param update_addon_request [UpdateAddonRequest] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(Addon, Integer, Hash)>] Addon data, response status code and response headers
+    def update_addon_with_http_info(app_id_or_name, addon_id_or_name, update_addon_request, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: AddonsApi.update_addon ...'
+      end
+      # verify the required parameter 'app_id_or_name' is set
+      if @api_client.config.client_side_validation && app_id_or_name.nil?
+        fail ArgumentError, "Missing the required parameter 'app_id_or_name' when calling AddonsApi.update_addon"
+      end
+      # verify the required parameter 'addon_id_or_name' is set
+      if @api_client.config.client_side_validation && addon_id_or_name.nil?
+        fail ArgumentError, "Missing the required parameter 'addon_id_or_name' when calling AddonsApi.update_addon"
+      end
+      # verify the required parameter 'update_addon_request' is set
+      if @api_client.config.client_side_validation && update_addon_request.nil?
+        fail ArgumentError, "Missing the required parameter 'update_addon_request' when calling AddonsApi.update_addon"
+      end
+      # resource path
+      local_var_path = '/api/v1/apps/{app_id_or_name}/addons/{addon_id_or_name}'.sub('{' + 'app_id_or_name' + '}', CGI.escape(app_id_or_name.to_s)).sub('{' + 'addon_id_or_name' + '}', CGI.escape(addon_id_or_name.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(update_addon_request)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'Addon'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['bearer', 'oauth2']
+
+      new_options = opts.merge(
+        :operation => :"AddonsApi.update_addon",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:PATCH, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: AddonsApi#update_addon\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
   end
 end

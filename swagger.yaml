@@ -335,6 +335,50 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/error_response"
+    patch:
+      summary: change addon plan
+      tags:
+      - Addons
+      security:
+      - bearer: []
+        oauth2: []
+      description: Change the plan of a provisioned addon in place. The addon ID,
+        attachments and config vars stay; it is never deprovisioned.
+      operationId: updateAddon
+      parameters: []
+      responses:
+        '200':
+          description: plan name without service
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/addon"
+        '422':
+          description: provider refused the plan change
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/error_response"
+        '503':
+          description: provider unavailable
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/error_response"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              title: UpdateAddonRequest
+              type: object
+              required:
+              - plan
+              properties:
+                plan:
+                  type: string
+                  description: New plan as "service:plan" or just "plan"
+                  example: schematgo:premium
+        required: true
     delete:
       summary: destroy addon
       tags:
@@ -884,7 +928,7 @@ paths:
       operationId: set_config_vars
       responses:
         '200':
-          description: successful
+          description: notifies for the first config change
       requestBody:
         content:
           application/json:

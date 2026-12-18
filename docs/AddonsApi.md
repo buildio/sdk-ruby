@@ -11,6 +11,7 @@ All URIs are relative to *http://localhost*
 | [**list_app_addons**](AddonsApi.md#list_app_addons) | **GET** /api/v1/apps/{app_id_or_name}/addons | list addons |
 | [**list_team_addons**](AddonsApi.md#list_team_addons) | **GET** /api/v1/teams/{team_id}/addons | list team addons |
 | [**transfer_addon_billing**](AddonsApi.md#transfer_addon_billing) | **PATCH** /api/v1/addons/{id} | transfer addon billing |
+| [**update_addon**](AddonsApi.md#update_addon) | **PATCH** /api/v1/apps/{app_id_or_name}/addons/{addon_id_or_name} | change addon plan |
 
 
 ## create_addon
@@ -516,6 +517,82 @@ end
 ### Return type
 
 [**AddonWithAttachments**](AddonWithAttachments.md)
+
+### Authorization
+
+[bearer](../README.md#bearer), [oauth2](../README.md#oauth2)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## update_addon
+
+> <Addon> update_addon(app_id_or_name, addon_id_or_name, update_addon_request)
+
+change addon plan
+
+Change the plan of a provisioned addon in place. The addon ID, attachments and config vars stay; it is never deprovisioned.
+
+### Examples
+
+```ruby
+require 'time'
+require 'build_client'
+# setup authorization
+BuildClient.configure do |config|
+  # Configure Bearer authorization: bearer
+  config.access_token = 'YOUR_BEARER_TOKEN'
+
+  # Configure OAuth2 access token for authorization: oauth2
+  config.access_token = 'YOUR ACCESS TOKEN'
+end
+
+api_instance = BuildClient::AddonsApi.new
+app_id_or_name = 'app_id_or_name_example' # String | App ID or name
+addon_id_or_name = 'addon_id_or_name_example' # String | Addon ID or name
+update_addon_request = BuildClient::UpdateAddonRequest.new({plan: 'schematgo:premium'}) # UpdateAddonRequest | 
+
+begin
+  # change addon plan
+  result = api_instance.update_addon(app_id_or_name, addon_id_or_name, update_addon_request)
+  p result
+rescue BuildClient::ApiError => e
+  puts "Error when calling AddonsApi->update_addon: #{e}"
+end
+```
+
+#### Using the update_addon_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<Addon>, Integer, Hash)> update_addon_with_http_info(app_id_or_name, addon_id_or_name, update_addon_request)
+
+```ruby
+begin
+  # change addon plan
+  data, status_code, headers = api_instance.update_addon_with_http_info(app_id_or_name, addon_id_or_name, update_addon_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <Addon>
+rescue BuildClient::ApiError => e
+  puts "Error when calling AddonsApi->update_addon_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **app_id_or_name** | **String** | App ID or name |  |
+| **addon_id_or_name** | **String** | Addon ID or name |  |
+| **update_addon_request** | [**UpdateAddonRequest**](UpdateAddonRequest.md) |  |  |
+
+### Return type
+
+[**Addon**](Addon.md)
 
 ### Authorization
 
